@@ -1,0 +1,10 @@
+[
+  {"id": "P001", "name": "Shree Residency", "city": "Indore", "area": "Vijay Nagar", "type": "flat", "bhk": 2, "price_lakh": 45, "possession": "Ready"},
+  {"id": "P002", "name": "Green Valley Heights", "city": "Indore", "area": "Bypass Road", "type": "flat", "bhk": 3, "price_lakh": 72, "possession": "Dec 2027"},
+  {"id": "P003", "name": "Sunrise Plots", "city": "Indore", "area": "Super Corridor", "type": "plot", "bhk": null, "price_lakh": 30, "possession": "Ready"},
+  {"id": "P004", "name": "Lake View Villas", "city": "Bhopal", "area": "Kolar Road", "type": "villa", "bhk": 4, "price_lakh": 110, "possession": "Mar 2028"},
+  {"id": "P005", "name": "Anand Nagar Homes", "city": "Bhopal", "area": "Arera Colony", "type": "flat", "bhk": 2, "price_lakh": 52, "possession": "Ready"},
+  {"id": "P006", "name": "Royal Enclave", "city": "Bhopal", "area": "Hoshangabad Road", "type": "flat", "bhk": 3, "price_lakh": 68, "possession": "Jun 2027"},
+  {"id": "P007", "name": "Narmada Greens", "city": "Indore", "area": "Rau", "type": "plot", "bhk": null, "price_lakh": 22, "possession": "Ready"},
+  {"id": "P008", "name": "Skyline Towers", "city": "Indore", "area": "Scheme 78", "type": "flat", "bhk": 1, "price_lakh": 28, "possession": "Ready"}
+]
