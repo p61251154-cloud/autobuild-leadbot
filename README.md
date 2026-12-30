@@ -1,107 +1,78 @@
 # 🏡 AutoBuild-xAI LeadBot
 
-A Hinglish **real estate lead qualification bot** written in pure Python (no external dependencies).
+A Hinglish **real estate lead qualification chatbot** (website + terminal) written in Python.
 It chats with a property buyer, understands their requirement, suggests matching properties,
-**scores the lead (HOT / WARM / COLD)** and saves it to a CSV that opens in Excel / Google Sheets.
+**scores the lead (HOT / WARM / COLD)** and saves it to a CSV.
 
-Built by **Prince Vishwakarma** · [AutoBuild-xAI](https://github.com/) - AI agents for real estate, all India.
-
----
+Built by **Prince Vishwakarma** · AutoBuild-xAI, AI agents for real estate, all India.
 
 ## ✨ Features
 
-- 💬 Natural Hinglish conversation (`"50 lakh"`, `"1.2 cr"`, `"2 mahine mein"`, `"abhi"` all understood)
-- 🏘️ Property search by city, type (flat / plot / villa), BHK and budget
-- 🔥 Automatic lead scoring: **HOT / WARM / COLD**
-- 📄 Leads saved to `leads.csv`
-- 🔌 Clean design: the bot engine has **no I/O**, so you can plug it into WhatsApp, Telegram, web or voice
+- 💬 Hinglish chat (`"50 lakh"`, `"1.2 cr"`, `"2 mahine mein"`, `"abhi"` all understood)
+- 🌐 Web chat page with futuristic UI, ready to deploy
+- 🏘️ Property search by city, type, BHK and budget
+- 🔥 Automatic lead scoring: HOT / WARM / COLD
+- 📋 Private admin page to see all leads: `/admin/leads?key=YOUR_KEY`
 
-## 🚀 Quick start
+## 🚀 One-click deploy on Render (free)
+
+1. Push this repo to GitHub.
+2. Go to [render.com](https://render.com) and sign in with GitHub.
+3. Click **New +** → **Blueprint** → select this repo → **Apply**.
+4. Wait 2-3 minutes. Render gives you a live link like `https://autobuild-leadbot.onrender.com`.
+5. Every future change you push to GitHub **auto-deploys**.
+
+Admin key: Render dashboard → your service → **Environment** → `ADMIN_KEY`.
+
+> Note: the free plan sleeps after inactivity (first load takes ~50 sec) and its disk is temporary,
+> so `leads.csv` can reset on restart. For permanent storage connect a database or Google Sheets (see roadmap).
+
+## 💻 Run locally
 
 ```bash
-git clone https://github.com/<your-username>/autobuild-leadbot.git
-cd autobuild-leadbot
-python -m leadbot
-```
-
-Python 3.9+ required. No `pip install` needed to run the bot.
-
-### Example chat
-
-```
-Bot: Namaste! Main AutoBuild-xAI ka property assistant hoon. 🏡
-Aap: Rahul Sharma
-Bot: Aap kis sheher mein property dekh rahe hain? (Indore / Bhopal)
-Aap: Indore
-Bot: Aapko kya chahiye: flat, plot ya villa?
-Aap: 2 bhk flat
-Bot: Aapka budget kitna hai?
-Aap: 50 lakh
-Bot: Aap kab tak property lena chahte hain?
-Aap: 1 mahine mein
-Bot: Aapke budget mein ye options mil rahe hain:
-     1. Shree Residency (2 BHK Flat) - Vijay Nagar, Indore | Rs 45 Lakh | Possession: Ready
+pip install -r requirements.txt
+python app.py            # open http://localhost:5000
+python -m leadbot        # terminal chat version
 ```
 
 ## 📊 Lead scoring
 
-| Signal                          | Points |
-|---------------------------------|--------|
-| Phone number shared             | 25     |
-| City / property type / budget   | 10 / 10 / 15 |
-| Buying within 30 days           | 25 (90 days: 15, 180 days: 8) |
-| Agreed to site visit            | 15     |
+| Signal                        | Points |
+|-------------------------------|--------|
+| Phone number shared           | 25     |
+| City / property type / budget | 10 / 10 / 15 |
+| Buying within 30 days         | 25 (90 days: 15, 180 days: 8) |
+| Agreed to site visit          | 15     |
 
-`>= 75` = 🔥 HOT, `>= 45` = 🌤️ WARM, otherwise ❄️ COLD.
+`>= 75` HOT, `>= 45` WARM, otherwise COLD.
 
-## 🗂️ Project structure
+## 🗂️ Structure
 
 ```
-autobuild-leadbot/
-├── leadbot/
-│   ├── bot.py          # conversation state machine
-│   ├── parser.py       # Hinglish text understanding
-│   ├── properties.py   # catalogue + search
-│   ├── scoring.py      # HOT / WARM / COLD
-│   ├── storage.py      # CSV saving
-│   └── cli.py          # terminal chat
-├── data/properties.json  # sample properties (edit with your own)
-└── tests/
+app.py              # Flask web app + chat UI + API
+render.yaml         # one-click deploy config
+leadbot/            # bot engine (parser, scoring, search, storage)
+data/properties.json  # sample properties, edit with your own
+tests/
 ```
 
 ## 🔧 Use your own properties
 
-Edit `data/properties.json`. Each entry has: `id, name, city, area, type, bhk, price_lakh, possession`.
+Edit `data/properties.json`: `id, name, city, area, type, bhk, price_lakh, possession`.
 
-## 🔌 Plug into WhatsApp (idea)
-
-```python
-from leadbot.bot import LeadBot
-from leadbot.storage import save_lead
-
-sessions = {}
-
-def on_message(user_id, text):
-    bot = sessions.setdefault(user_id, LeadBot())
-    answer = bot.reply(text)
-    if bot.finished:
-        save_lead(bot.lead)
-    return answer
-```
-
-## 🧪 Run tests
+## 🧪 Tests
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 pytest
 ```
 
 ## 🛣️ Roadmap
 
 - [ ] WhatsApp Cloud API integration
+- [ ] Google Sheets / database lead storage
 - [ ] LLM-powered free-form answers
-- [ ] Google Sheets / CRM sync
-- [ ] Voice agent (call-based qualification)
+- [ ] Voice agent
 
 ## 📜 License
 
